@@ -43,6 +43,10 @@ jobs:
     runs-on: ubuntu-24.04-arm
     container:
       image: ${{ inputs.container_image }}
+    # Container jobs default to sh, which lacks the bash expansions used below.
+    defaults:
+      run:
+        shell: bash
 
     steps:
       - name: Install build toolchain
