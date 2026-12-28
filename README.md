@@ -15,7 +15,7 @@ pip install https://github.com/ceresimaging/ceres-wheels/releases/download/raste
 pip install https://github.com/ceresimaging/ceres-wheels/releases/download/fiona-1.10.1-py3.12-arm64/fiona-1.10.1-cp312-cp312-manylinux_2_39_aarch64.whl
 
 # Timezonefinder (no system deps)
-pip install https://github.com/ceresimaging/ceres-wheels/releases/download/timezonefinder-6.5.2-py3.12-arm64/timezonefinder-6.5.2-cp312-cp312-manylinux_2_39_aarch64.whl
+pip install https://github.com/ceresimaging/ceres-wheels/releases/download/timezonefinder-8.1.0-py3.12-arm64/timezonefinder-8.1.0-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_39_aarch64.whl
 ```
 
 ## Available Packages
@@ -36,9 +36,10 @@ Use the generic workflow to build any package:
 1. Go to [Actions → Build ARM64 Wheel](../../actions/workflows/build-wheel.yml)
 2. Click "Run workflow"
 3. Configure:
-   - **Package**: e.g., `rasterio==1.3.9`, `fiona==1.10.1`, `timezonefinder==6.5.2`
+   - **Package**: e.g., `rasterio==1.3.9`, `fiona==1.10.1`, `timezonefinder==8.1.0`
    - **Python version**: 3.10, 3.11, or 3.12
    - **System deps**: apt packages needed (e.g., `libgdal-dev`), leave empty if none
+   - **Build constraints**: pip constraints for the isolated build env, default `setuptools<82`
    - **Publish**: `true` to create a GitHub Release
 4. Wait for build (~2-5 min)
 5. Download from artifacts or releases

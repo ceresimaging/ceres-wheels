@@ -10,7 +10,7 @@ Builds ARM64 Linux wheels for Python packages not available on PyPI, primarily f
 
 ### Generic Wheel Builder (`.github/workflows/build-wheel.yml`)
 - Builds any package for ARM64
-- Inputs: package (e.g., `rasterio==1.3.9`), python_version, system_deps, publish
+- Inputs: package (e.g., `rasterio==1.3.9`), python_version, system_deps, build_constraints, publish
 - Uses `pip wheel --no-binary :all:` + `auditwheel repair`
 - Produces `manylinux_2_39_aarch64` wheels
 
@@ -37,7 +37,7 @@ Builds ARM64 Linux wheels for Python packages not available on PyPI, primarily f
 
 | Package | System Deps | Notes |
 |---------|-------------|-------|
-| `rasterio==1.3.9` | `libgdal-dev` | needs `numpy<2`; `setup.py` imports `pkg_resources`, so cap `setuptools<82` (only the in-base-image workflow has an input for this) |
+| `rasterio==1.3.9` | `libgdal-dev` | needs `numpy<2`; `setup.py` imports `pkg_resources`, so all workflows cap `setuptools<82` |
 | `fiona==1.10.1` | `libgdal-dev` | |
 | `timezonefinder==8.1.0` | (none) | |
 | `numcodecs==0.13.1` | (none) | no cp310 aarch64 wheel on PyPI |

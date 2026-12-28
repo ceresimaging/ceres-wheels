@@ -44,7 +44,16 @@ jobs:
           python-version: '${{ inputs.python_version }}'
 
       - name: Build wheel
+        env:
+          # rasterio 1.3.x setup.py imports pkg_resources, removed in setuptools 82
+          BUILD_CONSTRAINTS: 'setuptools<82'
         run: |
+          # pip < 26.2 reads PIP_CONSTRAINT for isolated build envs; newer pip
+          # only reads PIP_BUILD_CONSTRAINT, so export both.
+          echo "${BUILD_CONSTRAINTS}" > /tmp/build-constraints.txt
+          export PIP_CONSTRAINT=/tmp/build-constraints.txt
+          export PIP_BUILD_CONSTRAINT=/tmp/build-constraints.txt
+
           pip install --upgrade pip wheel auditwheel patchelf
           pip wheel rasterio==${{ inputs.rasterio_version }} --no-binary rasterio -w /tmp/wheels/
 
